@@ -5,7 +5,7 @@ For directions on how to use the current website, see [How to use ISicily](https
 
 ISicily is currently part of the [ERC Crossreads](https://crossreads.web.ox.ac.uk/) where it forms Work Package 1. 
 
-<img alt="Data collection graph" src="https://github.com/ISicily/ISicily/blob/master/documentation/graphs/Encoding_revision.jpg" width="60%" />
+<img alt="Data collection graph" src="https://github.com/ISicily/ISicily/blob/master/documentation/graphs/Encoding_revision.jpg" width="80%" />
 <br><br>
 
 * [Workflow](https://github.com/ISicily/ISicily/wiki/Workflow)
