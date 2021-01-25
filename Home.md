@@ -1,4 +1,3 @@
-Welcome to the ISicily wiki! <br>
 **NB! These pages are still under development and will be continuously updated in the coming weeks.**
 
 Encoding documentation for the corpus of [Inscriptions of Sicily](http://sicily.classics.ox.ac.uk/inscriptions/). <br>
