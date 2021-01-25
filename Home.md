@@ -5,6 +5,6 @@ Encoding documentation for the corpus of [Inscriptions of Sicily](http://sicily.
 For directions on how to use the current website, see [How to use ISicily](https://isicily.org/how-to/).
 
 
-* Workflow
+* [Workflow](https://github.com/ISicily/ISicily/wiki/Workflow)
 * Encoding guidelines
 * Template variations
