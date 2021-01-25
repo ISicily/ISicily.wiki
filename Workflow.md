@@ -54,6 +54,7 @@ All XML files can be downloaded from their individual webpage, or the entire cor
 <br><br>
 
 ## Graph
+![Workflow graph](https://github.com/ISicily/ISicily/blob/master/documentation/graphs/Workflow_chart%20-%20New%20frame.jpg)
 <br>
  
 
