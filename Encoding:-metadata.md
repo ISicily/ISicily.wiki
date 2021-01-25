@@ -96,69 +96,6 @@ All records are given a ‘status‘, which at this point indicates whether they
 _**NB! Further details to follow.**_ <br>
 <br><br>
 
-# Text
-
-## Textparts and sections
-
-For bi- and multilingual texts, we add multiple textpart divisions, each with its corresponding `@xml:lang`. Recommended values of `@subtype` are ‘section’ for textual fragments and ‘fragment’ for physical fragments. <br>
-
-For denoting physical divisions in an otherwise running text, we use `<cb/>` for columns and `<milestone/>` for blocks etc.; in the edition we print “Col.” and the value of `@n` when we have columns; the values of `@unit`, a pipe (|) and `@n` when we have milestones. <br>
- 
-In the case of a non-Greek/-Latin text where traditionally a transliteration in Latin script is given, we put the original in `<div type=”edition”>` and the transliteration in a `<div type=”edition” subtype=”transliteration”>` on the same level (not as a textpart child of the main div).
-
-![Transliteration division](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/div_transliteration_parts.png)
-<br><br>
-
-## Expansions
-_**NB! Further details to follow.**_ <br>
-<br><br>
-
-## Numerals
-
-Numbers written out as words do get tagged with `<num>`, alongside numbers expressed with Greek or Latin letters.
-<br><br>
-
-## Ligatures
-
-If a ligature spans across words, we split it by the word and give each part an `@xml:id`. At the end of the text we use the `<link>` element to express the connection.
-
-![Ligature link](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/ligature_link_snippet.png)
-<br><br>
-
-## Glyphs and symbols
-_**NB! Further details to follow.**_ <br>
-<br><br>
-
-## Certainty and precision
-_**NB! Further details to follow.**_ <br>
-<br><br>
-
-## Verse
-_**NB! Further details to follow.**_ <br>
-<br><br>
-
-## Named entities
-_**NB! Further details to follow.**_ <br>
-<br><br>
-
-## Dates and periods
-_**NB! Further details to follow.**_ <br>
-<br><br>
-
-# Apparatus
-_**NB! Further details to follow.**_ <br>
-The only Leiden sigla we encode within the apparatus division are underdots and angle brackets.
-<br><br>
-
-# Bibliography
-
-The primary bibliography (over 900 items) is maintained in a separate public [Zotero bibliography](https://www.zotero.org/groups/isicily/items/). A copy of the Zotero library is cached locally within the website, in order to enable rapid searching and filtering within the web interface, on the separate bibliography page. In the XML files we refer to the bibliographic item in Zotero. <br>
-
-We have split the bibliography into two `<listBibl>` elements – one for editions and one for mentions of the texts. In addition, we flag the corpora and bulletins specifically, with `@type` and `@n`, where `@type` takes the values ‘corpus’ or ‘bulletin', and the `@n` holds the standard reference, e.g. ‘CIL’. 
-
-![Bibliography encoding](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/bibliography-snippet.png)
-<br><br>
-
 # Translation
 
 We aim to provide translations in English and Italian, each in its own `div` with the corresponding `@xml:lang`.
