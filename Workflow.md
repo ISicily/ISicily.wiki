@@ -11,6 +11,9 @@ The data has been assembled over an extended period of time (since the year 2000
 We have built our own database of museum collections in Sicily (the primary inspiration and all of the data collection and entry was undertaken by Dr Michael Metcalfe). Doing so enables us to include all known collections of relevance (we have attempted to include all museums with an archaeological collection of any description), and in turn to maintain citable URIs for the museums. The database is presented through a web-interface at http://sicily.classics.ox.ac.uk/museums. This can be searched and filtered in the same way as the main inscriptions page, and the table downloaded as a CSV file. <br><br>
 The primary piece of information that we aim to include is the inventory number for each inscription.
 This information is marked up in the `<msDesc>` section of the TEI header, as per the following example for Palermo archaeological museum: 
+<br>
+
+![Museum info](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/museums_snippet.png)
 
 <br> 							
 					
