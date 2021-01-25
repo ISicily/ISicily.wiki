@@ -1,8 +1,12 @@
 **NB! These pages are still under development and will be continuously updated in the coming weeks.**
 
 Encoding documentation for the corpus of [Inscriptions of Sicily](http://sicily.classics.ox.ac.uk/inscriptions/). <br>
-For directions on how to use the current website, see [How to use ISicily](https://isicily.org/how-to/).
+For directions on how to use the current website, see [How to use ISicily](https://isicily.org/how-to/). <br>
 
+ISicily is currently part of the [ERC Crossreads](https://crossreads.web.ox.ac.uk/) where it forms Work Package 1. 
+
+<img src="https://github.com/ISicily/ISicily/blob/master/documentation/graphs/Encoding_revision.jpg" width="60%" />
+<br><br>
 
 * [Workflow](https://github.com/ISicily/ISicily/wiki/Workflow)
 * Encoding guidelines
