@@ -8,12 +8,13 @@ The data has been assembled over an extended period of time (since the year 2000
 <br>
 
 ## Museums database 
-We have built our own database of museum collections in Sicily (the primary inspiration and all of the data collection and entry was undertaken by Dr Michael Metcalfe). Doing so enables us to include all known collections of relevance (we have attempted to include all museums with an archaeological collection of any description), and in turn to maintain citable URIs for the museums. The database is presented through a web-interface at http://sicily.classics.ox.ac.uk/museums. This can be searched and filtered in the same way as the main inscriptions page, and the table downloaded as a CSV file. <br>
+We have built our own database of museum collections in Sicily (the primary inspiration and all of the data collection and entry was undertaken by Dr Michael Metcalfe). Doing so enables us to include all known collections of relevance (we have attempted to include all museums with an archaeological collection of any description), and in turn to maintain citable URIs for the museums. The database is presented through a web-interface at http://sicily.classics.ox.ac.uk/museums. This can be searched and filtered in the same way as the main inscriptions page, and the table downloaded as a CSV file. <br><br>
 The primary piece of information that we aim to include is the inventory number for each inscription.
 This information is marked up in the `<msDesc>` section of the TEI header, as per the following example for Palermo archaeological museum: 
 
-<br> 												
-Deprecated or alternative inventory numbers will also be recorded under the `<altIdentifier>` element, and any further specific information such as the exact location within the museum (e.g. the particular store-room or gallery) is marked up in the `<additional>` and `<adminInfo>` elements of the `<msDesc>` section, as free text.
+<br> 							
+					
+Deprecated or alternative inventory numbers will also be recorded under the `<altIdentifier>` element, and any further specific information such as the exact location within the museum (e.g. the particular store-room or gallery) is marked up in the `<additional>` and `<adminInfo>` element of the `<msDesc>` section, as free text.
 <br><br>
 
 ## Zotero bibliography
@@ -36,9 +37,9 @@ Internal review of files between the team-members via GitHub.
 <br><br>
 
 ## Vocabularies and LOD
-* Current use of [EAGLE vocabularies](https://www.eagle-network.eu/resources/vocabularies/), [Pleiades](https://pleiades.stoa.org/) and [Geonames](https://www.geonames.org/)
-* Involvement in [epigraphy.info](http://epigraphy.info/)
-* Data visualisation – map on the website generated from `<origDate>`
+* _Current use of [EAGLE vocabularies](https://www.eagle-network.eu/resources/vocabularies/), [Pleiades](https://pleiades.stoa.org/) and [Geonames](https://www.geonames.org/)_
+* _Involvement in [epigraphy.info](http://epigraphy.info/)_
+* _Data visualisation – map on the website generated from `<origDate>`_
 <br><br>
 
 ## Publishing 
