@@ -44,6 +44,11 @@ Evolving approach to content and detail in view of future Archetype work in Work
 * Elymian corpus – preliminary palaeographic descriptions of specific letterforms, based on the [Poinikistas tables](http://poinikastas.csad.ox.ac.uk/browseGlyphs.shtml), providing standardised table for reference in the form ‘alpha01’, etc.
 
 ![Palaeographic info in handNote](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/handNote_snippet.png)
+<br>
+
+In case there are two (or more) distinct hands, we describe each one in its own `<handNote>` and give it `@xml:id`. Then, in the text division we indicate the point at which the hand changes with `<handShift/>`, pointing to the id of the corresponding hand. <br>
+
+![Handshift in text](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/handShift_snippet.png)
 <br><br>
 
 ## Dates
