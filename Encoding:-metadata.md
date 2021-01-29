@@ -55,6 +55,7 @@ Dates are recorded both with a free-text description and numerically. The numeri
 ## Provenance
 
 We record both a high level original geographic attribution of the inscription and more detailed information about provenance, including modern autopsy. <br>
+
 The geographical attribution is recorded under `<origPlace>`, encoding both ancient and modern place names, where these coincide. The former, when it is known, is supplemented by the addition of a reference to the Pleiades URI for that location, with the ancient name in plain text. A Geonames URI is provided on the modern place name, provided there is an equivalent modern placename. The geographical coordinates for a representative point at the approximate centre of that location (drawn from Pleiades by default) are additionally included to facilitate mapping. An internal authority list of this information is maintained in csv (https://github.com/ISicily/ISicily/blob/master/alists/ISicily_places.csv). <br>
 
 For `<provenance>` we are interested in two core events, namely original/first discovery (and so ideally original findspot), and modern autopsy (ideally by a member of the project team). These are therefore the primary focus of any detailed encoding. Intervening history might be recorded simply in free text within the main provenance element. <br>
@@ -65,7 +66,7 @@ It is also worth recording modern transfers of note, such as movement from one m
     * Place via @placeName, including a Pleiades or geonames reference where available 
     * Specific location/findspot via a <geo> element containing the decimal degree location
 * <provenance type="observed" subtype=”autopsied”> with subtypes "identified", "photographed" and "autopsied"
-    * @resp (where a member of the team/person encoded in the header?) 
+    * @resp 
     * @when (standard format YYYY-MM-DD) 
 <br>
 
