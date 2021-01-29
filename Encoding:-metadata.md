@@ -66,11 +66,11 @@ The geographical attribution is recorded under `<origPlace>`, encoding both anci
 For `<provenance>` we are interested in two core events, namely original/first discovery (and so ideally original findspot), and modern autopsy (ideally by a member of the project team). These are therefore the primary focus of any detailed encoding. Intervening history might be recorded simply in free text within the main provenance element. <br>
 It is also worth recording modern transfers of note, such as movement from one museum to another. 
 
-* <provenance type="found"> with subtypes “discovered” and “first-seen”
+* `<provenance type="found">` with subtypes “discovered” and “first-seen”
     * Date via @when (or a range with @notBefore and @notAfter): date format YYYY-MM-DD (to the level of detail available) 
     * Place via @placeName, including a Pleiades or geonames reference where available 
     * Specific location/findspot via a <geo> element containing the decimal degree location
-* <provenance type="observed" subtype=”autopsied”> with subtypes "identified", "photographed" and "autopsied"
+* `<provenance type="observed">` with subtypes "identified", "photographed" and "autopsied"
     * @resp 
     * @when (standard format YYYY-MM-DD) 
 <br>
