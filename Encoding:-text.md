@@ -58,7 +58,7 @@ _**NB! Further details to follow.**_ <br>
 
 Names and persons are encoded according to the EpiDoc guidelines, with a few project-specific adjustments.<br>
 
-Partially preserved names: inside the <name> tag we put a <seg> with the @part, indicating which part of the name is preserved; possible values are: I (initial), M (middle), F (final), Y (fragmented, unknown part). <br>
+Partially preserved names: inside the `<name>` tag we put a `<seg>` with the `@part`, indicating which part of the name is preserved; possible values are: I (initial), M (middle), F (final), Y (fragmented, unknown part). <br>
 
 `<name><seg part="F">ius</seg></name>` <br>
 
