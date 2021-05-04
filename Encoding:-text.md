@@ -82,12 +82,12 @@ Different kinds of names are specified with `@type` on `<name>`. Preliminary lis
 
 Ethnics – tag with `<placeName type=”ethnic”>` BUT within the main `<persName>` tag for the individual: <br>
 
-![persName + ethnic](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/persName_ethnic.png)
+![persName + ethnic](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/persName_ethnic.png)<br>
 _Example taken from [IGCyr/GVCyr](https://igcyr.unibo.it/)._ <br>
 
 Tribes and other civic/military organisations go in `<orgName>`; some of these can include ethnics pointing to a place: <br>
 
-![orgName with region](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/orgName_placeName.png)
+![orgName with region](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/orgName_placeName.png)<br>
 _Example inspired by [RIB](https://romaninscriptionsofbritain.org/)._ <br>
 
 ![orgName with tribe](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/orgName_persName.png)<br>
@@ -98,7 +98,7 @@ Tag words inside the phrase with <w>, e.g. ‘ὑιός’: <br>
 
 When a parent (or other) is mentioned in the name-phrase, tag them in their own `<persName>`: <br>
 
-![persName inside a persName](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/persName_persName.png)
+![persName inside a persName](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/persName_persName.png)<br>
 _Example taken from [IGCyr/GVCyr](https://igcyr.unibo.it/)._ <br>
 
 
