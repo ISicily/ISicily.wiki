@@ -21,7 +21,7 @@ A full list of the languages represented in the project can be found further dow
 ## Inscription type
 
 Type of inscription is encoded in `<textClass>`; we use the [EAGLE vocabularies](https://www.eagle-network.eu/resources/vocabularies/) and provide links to them; currently under revision by an [epigraphy.info](http://epigraphy.info/) working group. <br>
-We keep a [taxonomy file](https://github.com/ISicily/ISicily/blob/master/alists/ISicily-taxonomies.xml#L507) with the categories of text relevant to ISicily, to which we refer from each file with `@ana`, in the following example pointing to the [honorific text funtion](https://github.com/ISicily/ISicily/blob/138c135b086058861f87279cdb865fa3c7ea18eb/alists/ISicily-taxonomies.xml#L507).
+We keep a [taxonomy file](https://github.com/ISicily/ISicily/blob/master/alists/ISicily-taxonomies.xml) with the categories of text relevant to ISicily, to which we refer from each file with `@ana`, in the following example pointing to the [honorific text funtion](https://github.com/ISicily/ISicily/blob/138c135b086058861f87279cdb865fa3c7ea18eb/alists/ISicily-taxonomies.xml#L507).
 
 ![Type of inscription](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/textClass_snippet.png)
 <br><br>
