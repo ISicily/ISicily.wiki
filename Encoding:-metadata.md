@@ -36,8 +36,10 @@ We use the EAGLE vocabularies and provide links to them; we need a hierarchical 
 <br><br>
 
 ## Layout
-For type of execution we use the EAGLE vocabularies. <br>
-Free text description of the inscribed field.
+For type of execution we refer to the EAGLE vocabularies, plus our own [taxonomy](https://github.com/ISicily/ISicily/blob/138c135b086058861f87279cdb865fa3c7ea18eb/alists/ISicily-taxonomies.xml#L569). <br>
+We also record the [condition](https://github.com/ISicily/ISicily/blob/138c135b086058861f87279cdb865fa3c7ea18eb/alists/ISicily-taxonomies.xml#L36) of the text - whether it is complete or not, legible or not etc. These categories are also listed in the taxonomy.<br>
+There is also a free-text description of the inscribed field. <br>
+![layout](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/layout_damage_execution.png)
 <br><br>
 
 ## Palaeography
