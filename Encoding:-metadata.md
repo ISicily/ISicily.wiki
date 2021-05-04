@@ -81,6 +81,10 @@ Specifically for texts generally considered to be lost, current practice to this
 `<provenance type="not-observed" subtype="lost">Now seems to be lost.</provenance>`
 
 ![Provenance info](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/provenance_snippet.png)
+<br>
+
+If the inscription's current location happens to be its findspot, we add `@xml:id="findspot"` on `<provenance type="found">` and a `@corresp="#findspot"` on `<provenance type="observed">`. We also add `@corresp="#findspot"` to the `<origPlace>`, as that points to the ancient name of the place in question. <br>
+![findspot](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/findspot_linking.png)
 <br><br>
 
 ## msParts
