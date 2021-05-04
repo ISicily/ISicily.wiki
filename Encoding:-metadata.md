@@ -97,6 +97,7 @@ Specifically for texts generally considered to be lost, current practice to this
 <br>
 
 If the inscription's current location happens to be its findspot, we add `@xml:id="findspot"` on `<provenance type="found">` and a `@corresp="#findspot"` on `<provenance type="observed">`. We also add `@corresp="#findspot"` to the `<origPlace>`, as that points to the ancient name of the place in question. <br>
+
 ![findspot](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/findspot_linking.png)
 <br><br>
 
@@ -108,12 +109,13 @@ If parts of the text/monument have separate description (e.g. dimensions of mult
 Each `<msPart>` is given an `@xml:id`, which can be referred to from the `div type="edition"` via `@corresp`. Images and bibliography can also use `@corresp` to align with the separate `<msPart>`s, as necessary. <br>
 
 For example, if two fragments of the same monument have different condition, dimensions and provenance, this information is put into `msPart`s, like so: <br>
+
 ![msPart, frA](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/msPartA.png) <br>
 ![msPart, frB](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/msPartB.png) <br>
 
 From the text division: <br>
-![div corresp to frA](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/div_frA.png)
 
+![div corresp to frA](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/div_frA.png)
 <br><br>
 
 ## File Status
