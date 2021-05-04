@@ -64,6 +64,15 @@ In case there are two (or more) distinct hands, we describe each one in its own 
 ![Handshift in text](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/handShift_snippet.png)
 <br><br>
 
+## Decoration
+
+In cases where there are drawings, figures or other notable decoration, we can add a `decoDesc` element with a description and sometimes a reference to the [taxonomy](https://github.com/ISicily/ISicily/blob/0285df1ea01e6b1b6b07ef1e8360dd9354af9bf6/alists/ISicily-taxonomies.xml#L693), as appropriate. <br>
+
+![decoNote](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/decoNote_snippet.png) <br>
+
+Cf. https://github.com/ISicily/ISicily/wiki/Encoding:-text#glyphs-and-symbols for decoration references in the text.
+<br><br>
+
 ## Dates
 _**NB! Further details to follow.**_ <br>
 
