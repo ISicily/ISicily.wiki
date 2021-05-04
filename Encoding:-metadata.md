@@ -88,7 +88,15 @@ _**NB! Further details to follow.**_ <br>
 
 If parts of the text/monument have separate description (e.g. dimensions of multiple fragments) or tradition (e.g excavation, publication) we break the relevant information into `<msPart>` elements. However, we keep the information pertaining to the whole object in the main support description and history. <br>
 
-Each `<msPart>` is given an `@xml:id`, which can be referred to from the `div type="edition"` via `@corresp`. Images and bibliography can also use `@corresp` to align with the separate `<msPart>`s, as necessary. 
+Each `<msPart>` is given an `@xml:id`, which can be referred to from the `div type="edition"` via `@corresp`. Images and bibliography can also use `@corresp` to align with the separate `<msPart>`s, as necessary. <br>
+
+For example, if two fragments of the same monument have different condition, dimensions and provenance, this information is put into `msPart`s, like so: <br>
+![msPart, frA](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/msPartA.png) <br>
+![msPart, frB](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/msPartB.png) <br>
+
+From the text division: <br>
+![div corresp to frA](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/div_frA.png)
+
 <br><br>
 
 ## File Status
