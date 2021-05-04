@@ -32,7 +32,7 @@ We use the EAGLE vocabularies and provide links to them; we need a hierarchical 
 
 ![Object type](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/object_material_snippet.png) 
 <br><br>
-![pot example](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/object_material_pottery_snippet.png)
+![pot example](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/object_material_pot_snippet.png)
 <br><br>
 
 ## Layout
