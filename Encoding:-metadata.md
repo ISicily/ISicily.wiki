@@ -102,7 +102,6 @@ If the inscription's current location happens to be its findspot, we add `@xml:i
 <br><br>
 
 ## msParts
-_**NB! Further details to follow.**_ <br>
 
 If parts of the text/monument have separate description (e.g. dimensions of multiple fragments) or tradition (e.g excavation, publication) we break the relevant information into `<msPart>` elements. However, we keep the information pertaining to the whole object in the main support description and history. <br>
 
@@ -127,6 +126,9 @@ All records are given a ‘status‘, which at this point indicates whether they
 
 ## Encoding Description
 _**NB! Further details to follow.**_ <br>
+
+In this section we document our encoding principles.
+There are also two authorty files which have been merged into each inscription via the xinclude mechanism - our [taxonomy](https://github.com/ISicily/ISicily/blob/master/alists/ISicily-taxonomies.xml) file and our [character declaration](https://github.com/ISicily/ISicily/blob/master/alists/charDecl.xml). 
 <br><br>
 
 # Translation
