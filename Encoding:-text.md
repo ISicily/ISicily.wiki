@@ -55,7 +55,57 @@ _**NB! Further details to follow.**_ <br>
 <br><br>
 
 ## Named entities
-_**NB! Further details to follow.**_ <br>
+
+Names and persons we encode according to the EpiDoc guidelines, with a few project-specific adjustments.<br>
+
+Partially preserved names: inside the <name> tag we put a <seg> with the @part, indicating which part of the name is preserved; possible values are: I (initial), M (middle), F (final), Y (fragmented, unknown part). <br>
+
+`<name><seg part="F">ius</seg></name>` <br>
+
+There are two separate authority files, one for [names](https://github.com/ISicily/ISicily/blob/master/alists/names-list.xml) and one for [persons](https://github.com/ISicily/ISicily/blob/master/alists/persons-list.xml), where we can provide additional information. We point to those from the `<name>` or `<persName>` in the text. <br>
+
+Different kinds of names are specified with `@type` on `<name>`. Preliminary list:
+* praenomen
+* nomen (instead of gentilicium)
+* cognomen
+* supernomen
+* supernomen.nomen
+* supernomen.cognomen
+* supernomen.agnomen
+* supernomen.signum
+* patronym
+* matronym
+* papponym
+* libertinatio (for former owner of freedman/woman)
+* idionym (general term for the ordinary Greek (or other) single personal name)
+* secondName (Sicilian practice of second name which is not a patronymic)
+* epithet (for divinities)
+<br>
+
+Ethnics – tag with `<placeName type=”ethnic”>` BUT within the main `<persName>` tag for the individual: <br>
+
+![persName + ethnic](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/persName_ethnic.png)<br>
+Example taken from [IGCyr/GVCyr](https://igcyr.unibo.it/). <br>
+
+Tribes and other civic/military organisations go in `<orgName>`; some of these can include ethnics pointing to a place: <br>
+
+![orgName with region](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/orgName_placeName.png)<br>
+Example inspired by [RIB](https://romaninscriptionsofbritain.org/). <br>
+
+![orgName with tribe](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/orgName_persName.png)<br>
+
+Tag words inside the phrase with <w>, e.g. ‘ὑιός’: <br>
+
+![orgName with word](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/orgName_word.png)<br>
+
+When a parent (or other) is mentioned in the name-phrase, tag them in their own `<persName>`: <br>
+
+![persName inside a persName](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/persName_persName.png) <br>
+
+
+
+
+
 <br><br>
 
 ## Dates and periods
