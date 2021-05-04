@@ -32,7 +32,18 @@ If a ligature spans across words, we split it by the word and give each part an 
 <br><br>
 
 ## Glyphs and symbols
-_**NB! Further details to follow.**_ <br>
+
+Glyphs, symbols, figures and drawings we encode with `<g>`. 
+In the case of symbols and glyphs, we point to our [character declaration](https://github.com/ISicily/ISicily/blob/master/alists/charDecl.xml) with `@ref`. <br>
+
+![glyph](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/glyph_snippet.png) 
+<br>
+
+In the case of figures and drawings which accompany the text, these are first described in the `<decoDesc>` in the header from where we point to our [taxonomy](https://github.com/ISicily/ISicily/blob/master/alists/ISicily-taxonomies.xml) with '@ana'; from the text we then add a `@corresp`. <br> 
+
+![decoNote](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/decoNote_snippet.png)<br>
+
+![figure in text](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/figure_corresp.png)
 <br><br>
 
 ## Certainty and precision
