@@ -127,7 +127,8 @@ All records are given a ‘status‘, which at this point indicates whether they
 ## Encoding Description
 _**NB! Further details to follow.**_ <br>
 
-In this section we document our encoding principles.
+In this section we document our encoding principles.<br>
+
 There are also two authorty files which have been merged into each inscription via the xinclude mechanism - our [taxonomy](https://github.com/ISicily/ISicily/blob/master/alists/ISicily-taxonomies.xml) file and our [character declaration](https://github.com/ISicily/ISicily/blob/master/alists/charDecl.xml). 
 <br><br>
 
