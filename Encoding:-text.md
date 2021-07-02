@@ -54,6 +54,21 @@ _**NB! Further details to follow.**_ <br>
 _**NB! Further details to follow.**_ <br>
 <br><br>
 
+
+## Words and other tokens
+
+We follow the principles practiced by many EpiDoc projects and layed out here as applied on the [IOSPE](https://iospe.kcl.ac.uk/index.html) project: http://insaphdocumentation.pbworks.com/w/page/11112884/WordTagging. In summary we tag each:<br>
+
+* lexical word in `<w>`
+* name in `name`; more on names and persons below 
+* mentioned place in `<placeName>`
+* number in `<num value="...">` with the value in Arabic numerals where known
+
+If a word is only partially preserved, we use the attribute `@part`, indicating which part of it is still present; possible values are: I (initial), M (middle), F (final), Y (fragmented, unknown part). <br>
+
+Months we tag as lexical word but also flag them with `<rs>` like so: `<rs type="month"><w>Δεκεμβρίῳ</w></rs>`. <br><br>
+ 
+
 ## Named entities
 
 Names and persons are encoded according to the EpiDoc guidelines, with a few project-specific adjustments.<br>
@@ -67,15 +82,15 @@ Different kinds of names are specified with `@type` on `<name>`. Preliminary lis
 * nomen (instead of gentilicium)
 * cognomen
 * supernomen
-* supernomen.nomen
-* supernomen.cognomen
-* supernomen.agnomen
-* supernomen.signum
+    * supernomen.nomen
+    * supernomen.cognomen
+    * supernomen.agnomen
+    * supernomen.signum
 * patronym
 * matronym
 * papponym
+* gamonym (spouces)
 * libertinatio (for former owner of freedman/woman)
-* idionym (general term for the ordinary Greek (or other) single personal name)
 * secondName (Sicilian practice of second name which is not a patronymic)
 * epithet (for divinities)
 <br>
@@ -112,7 +127,16 @@ Relationships to other attested people are described in the authority list, in `
 
 ![relation in person record](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/relation_person.png) <br><br>
 
-Categories of persons we keep in the persons list, within separate `<personList>`s with different `@type` values. In the XML files we use @type for attested and divine, and @role for magistrates, priests, emperors/rulers, various professions when they are known, unless the office is part of the person’s name/title.<br>
+Categories of persons we keep in the persons list, within separate `<personList>`s with different `@type` values. <br/>
+
+In the XML files we use `@type` for attested and divine individuals, and `@role` for magistrates, priests, various professions when they are known and are implied or attested in the current text, unless the office is part of the person’s name/title. </br>
+For members of the imperial family we add `@subtype="imperial"` to `<persName>`. <br>
+
+For deified emperors, we only tag as `@type="divine"` if the dedication is made posthumously. If the ‘divus’ is part of a longer naming phrase, e.g. someone being the son/grandson of another emperor (e.g. [ISic000011](http://sicily.classics.ox.ac.uk/inscription/ISic000011)), then we treat that as an attested person only. <br/>
+
+Dis Manibus, θεοις πασι etc. are treated as words, not divine individuals. <br/>
+
+#### Offices and professions
 
 In the XML files:
 * if the office is not part of the naming phrase:
@@ -121,14 +145,16 @@ In the XML files:
 
 * if the office is part of the naming phrase:
 
-![roleName element](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/roleName_element.png)<br>
+![roleName element](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/roleName_element_w.png)<br>
 
-Currently suggested `@type`s for roleName: imperial, civic, religious, military.<br>
-The value of `@role` takes the transliterated English form of the word from the Greek/Latin nominative form.<br>
+The value of `@role` takes a transliterated (when necessary) form of the Greek/Latin word, e.g. `<persName type="attested" role="consul">`. Inferred profession (i.e. when not explicit elsewhere in the inscription, informed by external evidence, etc.) is encoded in `<occupation>` in the a-list, not in `@role` within `<persName>`. <br> 
 
-Inferred professions/offices which come from external sources to the inscription go in the persons list under `<occupation>` rather than in the text in `@role`.<br> 
+In the case of Caesar and its changing role in imperial names, we tag it as `<name>` always BUT if it appears in front of the person’s name right after Imperator, then we additionally tag it as `<roleName>`, e.g. `<roleName><name>Caesar</name></roleName>`. See e.g. [ISic000011](http://sicily.classics.ox.ac.uk/inscription/ISic000011). Augustus will always be tagged as a `<name>`, whether as cognomen or supernomen.<br/>
 
-In the persons list we can also list various professions/offices pertaining to one person in the `<occupation>` element. <br>
+If the office is named without being part of a naming phrase, use `<roleName>` with `<w>`. <br/>
+
+
+In the persons list we can also list various professions/offices pertaining to one person in the `<occupation>` element. These can be taken from multiple inscriptions mentioning that individual or supplemented from secondary evidence and further research. <br>
 
 There we can also record the person's socio-economic status, in the `<socecStatus>` element, current suggested values:
 * imperial (for members of the imperial family)
@@ -136,12 +162,10 @@ There we can also record the person's socio-economic status, in the `<socecStatu
 * freedperson
 * senator
 * eques
-* citizen
-<br>
+* citizen <br>
 
-For offices which have a term of service and can be used for dating, see also the timespans and periods discussion (to be added in the future).
+For offices which have a term of service and can be used for dating, see also the timespans and periods discussion (to be added in the future). <br><br>
 
-<br><br>
 
 ## Dates and periods
 _**NB! Further details to follow.**_ <br>
