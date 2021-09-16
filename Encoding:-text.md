@@ -16,7 +16,7 @@ For texts broken into several physical fragments where the metadata is split int
 
 ## Expansions
 _**NB! Further details to follow.**_ <br>
-* cf. ISic0754, (duorum) vv(irorum): duorum goes in `<supplied reason=”subaudible”>`
+* cf. [ISic0754](http://sicily.classics.ox.ac.uk/inscription/ISic000754), (duorum) vv(irorum): duorum goes in `<supplied reason=”subaudible”>`
 <br><br>
 
 ## Numerals
@@ -63,6 +63,7 @@ We follow the principles practiced by many EpiDoc projects and layed out here as
 * name in `name`; more on names and persons below 
 * mentioned place in `<placeName>`
 * number in `<num value="...">` with the value in Arabic numerals where known
+* uninterpretable letters in `<orig>`
 
 If a word is only partially preserved, we use the attribute `@part`, indicating which part of it is still present; possible values are: I (initial), M (middle), F (final), Y (fragmented, unknown part). <br>
 
@@ -105,7 +106,10 @@ Tribes and other civic/military organisations go in `<orgName>`; some of these c
 ![orgName with region](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/orgName_placeName.png)<br>
 _(Example inspired by [RIB](https://romaninscriptionsofbritain.org/).)_ <br><br>
 
-![orgName with tribe](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/orgName_persName.png)<br><br>
+![orgName with tribe](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/orgName_persName.png)<br>
+
+![orgName with phratra](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/orgName_civic.png)<br>
+<br>
 
 Tag words inside the phrase with <w>, e.g. ‘ὑιός’: <br>
 
@@ -117,7 +121,7 @@ When a parent (or other) is mentioned in the name-phrase, tag them in their own 
 _(Example taken from [IGCyr/GVCyr](https://igcyr.unibo.it/).)_ <br><br>
 
 
-There are two separate authority files, one for [names](https://github.com/ISicily/ISicily/blob/master/alists/names-list.xml) and one for [persons](https://github.com/ISicily/ISicily/blob/master/alists/persons-list.xml), where we can provide additional information. We point to those from the `<name>` or `<persName>` in the text. <br>
+There are two separate authority files, one for [names](https://github.com/ISicily/ISicily/blob/master/alists/names-list.xml) and one for [persons](https://github.com/ISicily/ISicily/blob/master/alists/persons-list.xml), where we can provide additional information. These are automatically generated and at this point should **not** be populated manually. The only piece of information we add manually to the persons authority file is the list of someone's occupations, see below under _Offices and professions_. We point to those files from the `<name>` or `<persName>` in the text. <br>
 
 For each person in the persons list we add as many `<idno>` as needed, e.g.:<br>
 
@@ -134,7 +138,7 @@ For members of the imperial family we add `@subtype="imperial"` to `<persName>`.
 
 For deified emperors, we only tag as `@type="divine"` if the dedication is made posthumously. If the ‘divus’ is part of a longer naming phrase, e.g. someone being the son/grandson of another emperor (e.g. [ISic000011](http://sicily.classics.ox.ac.uk/inscription/ISic000011)), then we treat that as an attested person only. <br/>
 
-Dis Manibus, θεοις πασι etc. are treated as words, not divine individuals. <br/>
+Dis Manibus, θεοῖς πᾶσι etc. are treated both as words and as named entities: `<persName type="divine"><w>Dis</w> <w>Manibus</w></persName>`. We use one main category 'manes' with subcategories for all attested variations of Dis Manibus; all other collectives, e.g. penates, lares, θεοῖς καταχθονίοις etc., are given their own identifiers. <br/>
 
 #### Offices and professions
 
