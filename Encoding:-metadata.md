@@ -28,7 +28,7 @@ We keep a [taxonomy file](https://github.com/ISicily/ISicily/blob/master/alists/
 
 ## Object description
 
-We use the EAGLE vocabularies and provide links to them; we need a hierarchical approach and while we work on streamlining the EAGLE vocabularies and exploring RDF, we have defined a taxonomy of [object types](https://github.com/ISicily/ISicily/blob/138c135b086058861f87279cdb865fa3c7ea18eb/alists/ISicily-taxonomies.xml#L61) and [materials](https://github.com/ISicily/ISicily/blob/138c135b086058861f87279cdb865fa3c7ea18eb/alists/ISicily-taxonomies.xml#L338), to which we refer from each file with `@ana`; for alternative interpretations we use `<certainty>`; we use the [Kerameikos database](http://kerameikos.org/) for ceramic vessel shapes, below EAGLE object type 305 (vessel).
+We use the EAGLE vocabularies and the [Getty Art & Architecture Thesaurus](https://www.getty.edu/research/tools/vocabularies/aat/index.html) and provide links to them; we need a hierarchical approach and while we work on streamlining the EAGLE vocabularies and exploring RDF, we have defined a taxonomy of [object types](https://github.com/ISicily/ISicily/blob/138c135b086058861f87279cdb865fa3c7ea18eb/alists/ISicily-taxonomies.xml#L61) and [materials](https://github.com/ISicily/ISicily/blob/138c135b086058861f87279cdb865fa3c7ea18eb/alists/ISicily-taxonomies.xml#L338), to which we refer from each file with `@ana`; for alternative interpretations we use `<certainty>`; we use the [Kerameikos database](http://kerameikos.org/) for ceramic vessel shapes, below EAGLE object type 305 (vessel).
 
 ![Object type](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/object_material_snippet.png) 
 <br><br>
@@ -134,7 +134,6 @@ All records are given a ‘status‘, which at this point indicates whether they
 <br><br>
 
 ## Encoding Description
-_**NB! Further details to follow.**_ <br>
 
 In this section we document our encoding principles.<br>
 
