@@ -183,7 +183,3 @@ There we can also record the person's socio-economic status, in the `<socecStatu
 
 For offices which have a term of service and can be used for dating, see also the timespans and periods discussion (to be added in the future). <br><br>
 
-
-## Dates and periods
-_**NB! Further details to follow.**_ <br>
-<br><br>
