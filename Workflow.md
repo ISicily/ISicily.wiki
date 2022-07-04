@@ -40,9 +40,9 @@ Internal review of files between the team-members via GitHub.
 <br><br>
 
 ## Vocabularies and LOD
-* _Current use of [EAGLE vocabularies](https://www.eagle-network.eu/resources/vocabularies/), [Pleiades](https://pleiades.stoa.org/) and [Geonames](https://www.geonames.org/)_
-* _Involvement in [epigraphy.info](http://epigraphy.info/)_
-* _Data visualisation – map on the website generated from `<origDate>`_
+* Current use of [EAGLE vocabularies](https://www.eagle-network.eu/resources/vocabularies/), [Pleiades](https://pleiades.stoa.org/) and [Geonames](https://www.geonames.org/)
+* Involvement in [epigraphy.info](http://epigraphy.info/)
+* Data visualisation – map on the website generated from `<origDate>`
 <br><br>
 
 ## Publishing 
