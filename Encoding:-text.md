@@ -15,9 +15,13 @@ For texts broken into several physical fragments where the metadata is split int
 <br><br>
 
 ## Expansions
-_**NB! Further details to follow.**_ <br>
-* cf. [ISic0754](http://sicily.classics.ox.ac.uk/inscription/ISic000754), (duorum) vv(irorum): duorum goes in `<supplied reason=”subaudible”>`
-<br><br>
+
+Expansions of abbreviations are encoded following the standard EpiDoc guidelines. Here is an example of a more complex abbreviation: <br>
+
+(duorum) vv(irorum), cf. [ISic0754](http://sicily.classics.ox.ac.uk/inscription/ISic000754) <br>
+
+`<supplied reason="subaudible">duorum</supplied> <expan><abbr>v<am>v</am></abbr><ex>irorum</ex></expan>`
+
 
 ## Numerals
 
@@ -47,11 +51,20 @@ In the case of figures and drawings which accompany the text, these are first de
 <br><br>
 
 ## Certainty and precision
-_**NB! Further details to follow.**_ <br>
+We express (un)certainty in two ways, depending on the type of information about which we are uncertain, and the degree of uncertainty. One option is to use the `@cert` and/or `@precision` in cases of uncertain readings, functions of text, imprecise quantities or dating information (when we are rounding up to a century): <br>
+
+`<origDate datingMethod="#julian" when-custom="0314" precision="medium" evidence="office">c. 314 CE (governor 314)</origDate>` <br>
+
+`<term ana="#function.votive" ref="http://www.eagle-network.eu/voc/typeins/lod/83.html" cert="low">votive</term>` <br>
+
+In cases where there is uncertainty about a decision or an alternative value, we use the `<certainty>` element: <br>
+
+`<textLang mainLang="scx">Sikel<certainty locus="value" match="../@mainLang" assertedValue="grc"><desc>Greek</desc></certainty></textLang>` <br>
+In this example we are expressing uncertanty with regards to the language in which the inscritpion is written, giving the two possibilities or Sikel or Ancient Greek.
 <br><br>
 
 ## Verse
-_**NB! Further details to follow.**_ <br>
+Verse inscriptions are encoded according to the EpiDoc guidelines. We do supply the `@met` attribute with a value describing the meter, e.g. hexameter, but do not currently provide an expression of the realisation of the meter which usually sits in `@real`. <br>
 <br><br>
 
 
