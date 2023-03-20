@@ -25,7 +25,7 @@ Expansions of abbreviations are encoded following the standard EpiDoc guidelines
 
 ## Numerals
 
-Numbers written out as words do get tagged with `<num>`, alongside numbers expressed with Greek or Latin letters.
+Numbers are tagged with `<num>` and the value expressed as an attribute, e.g. `<num value="37">`. Numbers written out in full as words also get tagged with `<num>`, alongside numbers expressed with Greek or Latin letters.
 <br><br>
 
 ## Ligatures
