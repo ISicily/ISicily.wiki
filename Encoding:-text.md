@@ -16,7 +16,7 @@ For texts broken into several physical fragments where the metadata is split int
 
 ## Language and script
 
-The main language of the inscription is encoded in the header, but also using the xml:lang attribute on the text division. Where one or more characters are written in a different alphabet, we encode the switch using `<c>` with the xml:lang attribute and the appropriate language codes, e.g. `φεβρουαρία<c xml:lang="grc-Latn">s</c>`.
+The main language of the inscription is encoded in the header (see the [description in Metadata page](https://github.com/ISicily/ISicily/wiki/Encoding:-metadata#language-of-text), but also using the xml:lang attribute on the text division. Where one or more characters are written in a different alphabet, we encode the switch using `<c>` with the xml:lang attribute and the [appropriate language codes](https://epidoc.stoa.org/gl/latest/supp-language.html), e.g. `φεβρουαρία<c xml:lang="grc-Latn">s</c>`.
 
 ## Expansions
 
