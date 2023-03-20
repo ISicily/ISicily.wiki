@@ -14,6 +14,10 @@ In the case of a non-Greek/-Latin text where traditionally a transliteration in 
 For texts broken into several physical fragments where the metadata is split into `@msPart`s, cf. https://github.com/ISicily/ISicily/wiki/Encoding:-metadata#msparts for description and examples.
 <br><br>
 
+## Language and script
+
+The main language of the inscription is encoded in the header, but also using the xml:lang attribute on the text division. Where one or more characters are written in a different alphabet, we encode the switch using `<c>` with the xml:lang attribute and the appropriate language codes, e.g. `φεβρουαρία<c xml:lang="grc-Latn">s</c>`.
+
 ## Expansions
 
 Expansions of abbreviations are encoded following the standard EpiDoc guidelines. Here is an example of a more complex abbreviation: <br>
