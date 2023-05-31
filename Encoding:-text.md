@@ -2,16 +2,23 @@
 
 ## Textparts and sections
 
-For bi- and multilingual texts, we add multiple textpart divisions, each with its corresponding `@xml:lang`. Recommended values of `@subtype` are ‘section’ for textual fragments and ‘fragment’ for physical fragments. <br>
+Texts preserved in non-conitguous physical fragments we encode in separate `div` elements with the `@type="textpart"` and `@subtype="fragment"`. Fragments are numbered with arabic numerals in `@n`. <br>
 
-For denoting physical divisions in an otherwise running text, we use `<cb/>` for columns and `<milestone/>` for blocks etc.; in the edition we print “Col.” and the value of `@n` when we have columns; the values of `@unit`, a pipe (|) and `@n` when we have milestones. <br>
+For texts broken into several physical fragments where the metadata is split into `@msPart`s, cf. https://github.com/ISicily/ISicily/wiki/Encoding:-metadata#msparts for description and examples. <br>
+
+Texts which have discernable content segments, i.e. related passages but not a running text, we use textpart divisions with the `@subtype="section"`. Sections are numbered with lowercase Latin letters in `@n`.  <br>
+
+For bi- and multilingual texts, we add multiple textpart divisions, each with its corresponding `@xml:lang`. Recommended values of `@subtype` are ‘section’ for textual fragments and ‘fragment’ for physical fragments, as above. <br>
+
+For denoting physical divisions in an otherwise running text, we use `<cb/>` for columns and `<milestone/>` for blocks or faces; in the edition we print “Col.” and the value of `@n` when we have columns; the values of `@unit`, a pipe (|) and `@n` when we have milestones for blocks. For text on different faces we print "face" and the value of `@xml:id` (the use of an id for the writing face would allow reference to the physical properties of that face encoded in the header; separate aparatus when needed; separate commentary section when needed). 
+Columns and blocks are numbered in arabic numerals. Faces are numbered with lowercase Latin letters. <br>
  
 In the case of a non-Greek/-Latin text where traditionally a transliteration in Latin script is given, we put the original in `<div type=”edition”>` and the transliteration in a `<div type=”edition” subtype=”transliteration”>` on the same level (not as a textpart child of the main div).
 
 ![Transliteration division](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/div_transliteration_parts.png)
-<br>
+]
 
-For texts broken into several physical fragments where the metadata is split into `@msPart`s, cf. https://github.com/ISicily/ISicily/wiki/Encoding:-metadata#msparts for description and examples.
+
 <br><br>
 
 ## Language and script
