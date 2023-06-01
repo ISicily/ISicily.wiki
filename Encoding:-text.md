@@ -2,7 +2,7 @@
 
 ## Textparts and sections
 
-Texts preserved in non-conitguous physical fragments we encode in separate `div` elements with the `@type="textpart"` and `@subtype="fragment"`. Fragments are numbered with arabic numerals in `@n`. <br>
+Texts preserved in non-contiguous physical fragments we encode in separate `div` elements with the `@type="textpart"` and `@subtype="fragment"`. Fragments are numbered with arabic numerals in `@n`. <br>
 
 For texts broken into several physical fragments where the metadata is split into `@msPart`s, cf. https://github.com/ISicily/ISicily/wiki/Encoding:-metadata#msparts for description and examples. <br>
 
