@@ -18,8 +18,12 @@ In the case of bi- or multilingual texts, the distinct language sections are enc
 
 > Example: [ISic002753](http://sicily.classics.ox.ac.uk/inscription/ISic002753)
 
-For denoting physical divisions in an otherwise running text, we use `<cb/>` for columns and `<milestone/>` for blocks or faces; in the edition we print “Col.” and the value of `@n` when we have columns; the values of `@unit`, a pipe (|) and `@n` when we have milestones for blocks. For text on different faces we print "face" and the value of `@xml:id` (the use of an id for the writing face would allow reference to the physical properties of that face encoded in the header; separate aparatus when needed; separate commentary section when needed). 
-Columns and blocks are numbered in arabic numerals. Faces are numbered with lowercase Latin letters. <br>
+To encode physical divisions in an otherwise continuous text, we use `<cb/>` for columns and `<milestone/>` for blocks or faces (with `@unit="face"` or `@unit="block"`). Columns and other milestones are numbered with `@n` using Arabic numerals. Line-numbering will be continuous across these milestone elements. In the edition these are displayed as “Col.” and the value of `@n` when we have columns; or with the values of `@unit`, a pipe (|) and `@n` when we have faces or blocks. <br>
+
+> Example of continuous text over a header and 2 columns: [ISic001031](http://sicily.classics.ox.ac.uk/inscription/ISic001031)
+> Example of continuous text over two faces: [ISic000784](http://sicily.classics.ox.ac.uk/inscription/ISic000784)
+> Example of discrete text sections on two faces: [ISic000508](http://sicily.classics.ox.ac.uk/inscription/ISic000508)
+> Example of a complex combination of faces and discrete text sections: [ISic001246](http://sicily.classics.ox.ac.uk/inscription/ISic001246)
  
 In the case of a non-Greek/-Latin text where traditionally a transliteration in Latin script is given, we put the original in `<div type=”edition”>` and the transliteration in a `<div type=”edition” subtype=”transliteration”>` on the same level (not as a textpart child of the main div).
 
