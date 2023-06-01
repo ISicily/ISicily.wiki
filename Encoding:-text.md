@@ -1,14 +1,22 @@
 # Text
 
-## Textparts and sections
+## Textparts, sections, faces and columns
 
-Texts preserved in non-contiguous physical fragments we encode in separate `div` elements with the `@type="textpart"` and `@subtype="fragment"`. Fragments are numbered with arabic numerals in `@n`. <br>
+We use `div` elements with the `@type="textPart"` to encode (a) physically discrete, non-contiguous fragments and (b) semantically distinct sections of a text, whether this is two or more clearly distinct sections of an inscription or the linguistically distinct parts of a bi- or multi-lingual text. We use closed milestone elements to encode physical divisions in an otherwise continuous text (either `<cb/>` for columns, or `<milestone/>` for blocks, faces, etc.). Line numbering restarts from "1" in a new `textPart` but is continuous across milestones. A new `<div type="textPart">` can of course coincide with a milestone such as `<cb/>`, marking the start of a semantically distinct section at the beginning of a new column, or similar, in which case both forms of coding will be used in parallel (and the line-numbering will restart at "1"). Examples are provided below in the fuller presentation. <br>
+
+Texts preserved in non-contiguous discrete physical fragments are encoded in separate `div` elements with the `@type="textpart"` and `@subtype="fragment"`. Fragments are numbered with lower case Latin letters in `@n`. <br>
 
 For texts broken into several physical fragments where the metadata is split into `@msPart`s, cf. https://github.com/ISicily/ISicily/wiki/Encoding:-metadata#msparts for description and examples. <br>
 
-Texts which have discernable content segments, i.e. related passages but not a running text, we use textpart divisions with the `@subtype="section"`. Sections are numbered with lowercase Latin letters in `@n`.  <br>
+> Example: [ISic003330](http://sicily.classics.ox.ac.uk/inscription/ISic003330)
 
-For bi- and multilingual texts, we add multiple textpart divisions, each with its corresponding `@xml:lang`. Recommended values of `@subtype` are ‘section’ for textual fragments and ‘fragment’ for physical fragments, as above. <br>
+Texts which have semantically distinct content segments, i.e. related passages but not a running text, are encoded in separate `div` elements with the `@type="textpart"` and `@subtype="section"`. Sections are numbered with lowercase Latin letters in `@n`.  <br>
+
+> Example: [ISic001170](http://sicily.classics.ox.ac.uk/inscription/ISic001170)
+
+In the case of bi- or multilingual texts, the distinct language sections are encoded in separate `div` elements with the `@type="textpart"` and `@subtype="section"`, each with its corresponding `@xml:lang`. <br>
+
+> Example: [ISic002753](http://sicily.classics.ox.ac.uk/inscription/ISic002753)
 
 For denoting physical divisions in an otherwise running text, we use `<cb/>` for columns and `<milestone/>` for blocks or faces; in the edition we print “Col.” and the value of `@n` when we have columns; the values of `@unit`, a pipe (|) and `@n` when we have milestones for blocks. For text on different faces we print "face" and the value of `@xml:id` (the use of an id for the writing face would allow reference to the physical properties of that face encoded in the header; separate aparatus when needed; separate commentary section when needed). 
 Columns and blocks are numbered in arabic numerals. Faces are numbered with lowercase Latin letters. <br>
