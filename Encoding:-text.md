@@ -20,10 +20,10 @@ In the case of bi- or multilingual texts, the distinct language sections are enc
 
 To encode physical divisions in an otherwise continuous text, we use `<cb/>` for columns and `<milestone/>` for blocks or faces (with `@unit="face"` or `@unit="block"`). Columns and other milestones are numbered with `@n` using Arabic numerals. Line-numbering will be continuous across these milestone elements. In the edition these are displayed as “Col.” and the value of `@n` when we have columns; or with the values of `@unit`, a pipe (|) and `@n` when we have faces or blocks. <br>
 
-> Example of continuous text over a header and 2 columns: [ISic001031](http://sicily.classics.ox.ac.uk/inscription/ISic001031)
-> Example of continuous text over two faces: [ISic000784](http://sicily.classics.ox.ac.uk/inscription/ISic000784)
-> Example of discrete text sections on two faces: [ISic000508](http://sicily.classics.ox.ac.uk/inscription/ISic000508)
-> Example of a complex combination of faces and discrete text sections: [ISic001246](http://sicily.classics.ox.ac.uk/inscription/ISic001246)
+> Example of continuous text over a header and 2 columns: [ISic001031](http://sicily.classics.ox.ac.uk/inscription/ISic001031) <br>
+> Example of continuous text over two faces: [ISic000784](http://sicily.classics.ox.ac.uk/inscription/ISic000784) <br>
+> Example of discrete text sections on two faces: [ISic000508](http://sicily.classics.ox.ac.uk/inscription/ISic000508) <br>
+> Example of a complex combination of faces and discrete text sections: [ISic001246](http://sicily.classics.ox.ac.uk/inscription/ISic001246) <br>
  
 In the case of a non-Greek/-Latin text where traditionally a transliteration in Latin script is given, we put the original in `<div type=”edition”>` and the transliteration in a `<div type=”edition” subtype=”transliteration”>` on the same level (not as a textpart child of the main div).
 
