@@ -4,11 +4,15 @@
 
 We use `div` elements with the `@type="textPart"` to encode (a) physically discrete, non-contiguous fragments and (b) semantically distinct sections of a text, whether this is two or more clearly distinct sections of an inscription or the linguistically distinct parts of a bi- or multi-lingual text. We use closed milestone elements to encode physical divisions in an otherwise continuous text (either `<cb/>` for columns, or `<milestone/>` for blocks, faces, etc.). Line numbering restarts from "1" in a new `textPart` but is continuous across milestones. A new `<div type="textPart">` can of course coincide with a milestone such as `<cb/>`, marking the start of a semantically distinct section at the beginning of a new column, or similar, in which case both forms of coding will be used in parallel (and the line-numbering will restart at "1"). Examples are provided below in the fuller presentation. <br>
 
-Texts preserved in non-contiguous discrete physical fragments are encoded in separate `div` elements with the `@type="textpart"` and `@subtype="fragment"`. Fragments are numbered with lower case Latin letters in `@n`. <br>
+Texts preserved in non-contiguous discrete physical fragments are encoded in separate `div` elements with the `@type="textpart"` and `@subtype="fragment-physical"`. Fragments are numbered with lower case Latin letters in `@n`. <br>
 
 For texts broken into several physical fragments where the metadata is split into `@msPart`s, cf. https://github.com/ISicily/ISicily/wiki/Encoding:-metadata#msparts for description and examples. <br>
 
 > Example: [ISic003330](http://sicily.classics.ox.ac.uk/inscription/ISic003330)
+
+Texts which are lacunose (whether on one or multiple joining physical elements), and where the size of the lacuna cannot be determined, resulting in a need to assign line-numbers starting again from 1 to what would, otherwise, be a continuously numbered text, forming a single semantic section, are encoded in separate `div` elements with the `@type="textpart"` and `@subtype="fragment-textual"`. Fragments are numbered with lower case Latin letters in `@n`.
+
+> Example: [ISic001251](http://sicily.classics.ox.ac.uk/inscription/ISic001251)
 
 Texts which have semantically distinct content segments, i.e. related passages but not a running text, are encoded in separate `div` elements with the `@type="textpart"` and `@subtype="section"`. Sections are numbered with lowercase Latin letters in `@n`.  <br>
 
