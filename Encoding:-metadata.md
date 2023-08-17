@@ -47,6 +47,10 @@ We also record the [condition](https://github.com/ISicily/ISicily/blob/138c135b0
 
 There is also a free-text description of the inscribed field. <br>
 
+If rubrication is present, we record it in a separate `rs` with the possibility to indicate colour and link to further analysis, e.g. checmical composition, at a later stage: <br>
+`<rs ana="#execution.chiselled" ref="http://www.eagle-network.eu/voc/writing/lod/1">chiselled</rs>`<br>
+`<rs ana="#execution.rubrication.red">rubrication, red colour</rs>`<br>
+
 ![layout](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/layout_damage_execution.png)
 <br><br>
 
