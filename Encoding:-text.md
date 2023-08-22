@@ -130,7 +130,7 @@ Different kinds of names are specified with `@type` on `<name>`. Preliminary lis
 * patronym
 * matronym
 * papponym
-* gamonym (spouces)
+* gamonym (spouses)
 * libertinatio (for former owner of freedman/woman)
 * secondName (Sicilian practice of second name which is not a patronymic)
 * epithet (for divinities)
