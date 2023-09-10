@@ -161,7 +161,7 @@ When a parent (or other) is mentioned in the name-phrase, tag them in their own 
 _(Example taken from [IGCyr/GVCyr](https://igcyr.unibo.it/).)_ <br><br>
 
 
-There are two separate authority files, one for [names](https://github.com/ISicily/ISicily/blob/master/alists/names-list.xml) and one for [persons](https://github.com/ISicily/ISicily/blob/master/alists/persons-list.xml), where we can provide additional information. These are automatically generated and at this point should **not** be populated manually. The only piece of information we add manually to the persons authority file is the list of someone's occupations, see below under _Offices and professions_. We point to those files from the `<name>` or `<persName>` in the text. <br>
+There will be two separate authority files, one for [names](https://github.com/ISicily/ISicily/blob/master/alists/names-list.xml) and one for [persons](https://github.com/ISicily/ISicily/blob/master/alists/persons-list.xml), where we can provide additional information. These are automatically generated and at this point should **not** be populated manually. The only piece of information we add manually to the persons authority file is the list of someone's occupations, see below under _Offices and professions_. We point to those files from the `<name>` or `<persName>` in the text. <br>
 
 For each person in the persons list we add as many `<idno>` as needed, e.g.:<br>
 
@@ -173,7 +173,7 @@ Relationships to other attested people are described in the authority list, in `
 
 Categories of persons we keep in the persons list, within separate `<personList>`s with different `@type` values. <br/>
 
-In the XML files we use `@type` for attested and divine individuals, and `@role` for magistrates, priests, various professions when they are known and are implied or attested in the current text, unless the office is part of the person’s name/title. </br>
+In the XML files we use `@type` for attested and divine individuals, and propose to use `@role` for magistrates, priests, various professions when they are known and are implied or attested in the current text, unless the office is part of the person’s name/title. </br>
 For members of the imperial family we add `@subtype="imperial"` to `<persName>`. <br>
 
 For deified emperors, we only tag as `@type="divine"` if the dedication is made posthumously. If the ‘divus’ is part of a longer naming phrase, e.g. someone being the son/grandson of another emperor (e.g. [ISic000011](http://sicily.classics.ox.ac.uk/inscription/ISic000011)), then we treat that as an attested person only. <br/>
@@ -183,19 +183,28 @@ Dis Manibus, θεοῖς πᾶσι etc. are treated both as words and as named e
 #### Offices and professions
 
 In the XML files:
-* if the office is not part of the naming phrase:
-
-![role attribute on persName](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/role_attribute.png)<br>
-
-* if the office is part of the naming phrase:
+Whether an office is named as part of a naming phrase, or independent of a name use `<roleName>` with `<w>`. <br/>
 
 ![roleName element](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/roleName_element_w.png)<br>
+
+Provisionally, `<roleName>` will take one of the following `@type` values:
+* civic
+* civic.religious
+* supracivic (e.g.imperial, or royal)
+* supracivic.religious
+* paracivic (e.g. associations, collegiae)
+* paracivic.religious
+* military
+* military.religious
+This will be followed by a `@subtype` which will be a transliteration in Latin letters of the office, priesthood, etc. A control list of these subtypes will be maintained in a CSV file.<br/>
+
+Where an office is not part of the naming phrase, the attribute `@role` can be added to `<persName>`.<br/>
+
+![role attribute on persName](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/role_attribute.png)<br>
 
 The value of `@role` takes a transliterated (when necessary) form of the Greek/Latin word, e.g. `<persName type="attested" role="consul">`. Inferred profession (i.e. when not explicit elsewhere in the inscription, informed by external evidence, etc.) is encoded in `<occupation>` in the a-list, not in `@role` within `<persName>`. <br> 
 
 In the case of Caesar and its changing role in imperial names, we tag it as `<name>` always BUT if it appears in front of the person’s name right after Imperator, then we additionally tag it as `<roleName>`, e.g. `<roleName><name>Caesar</name></roleName>`. See e.g. [ISic000011](http://sicily.classics.ox.ac.uk/inscription/ISic000011). Augustus will always be tagged as a `<name>`, whether as cognomen or supernomen.<br/>
-
-If the office is named without being part of a naming phrase, use `<roleName>` with `<w>`. <br/>
 
 
 In the persons list we can also list various professions/offices pertaining to one person in the `<occupation>` element. These can be taken from multiple inscriptions mentioning that individual or supplemented from secondary evidence and further research. <br>
