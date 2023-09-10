@@ -195,7 +195,7 @@ Provisionally, `<roleName>` will take one of the following `@type` values:
 * paracivic (e.g. associations, collegiae)
 * paracivic.religious
 * military
-* military.religious
+* military.religious<br/>
 This will be followed by a `@subtype` which will be a transliteration in Latin letters of the office, priesthood, etc. A control list of these subtypes will be maintained in a CSV file.<br/>
 
 Where an office is not part of the naming phrase, the attribute `@role` can be added to `<persName>`.<br/>
