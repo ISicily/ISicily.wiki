@@ -89,22 +89,22 @@ We record both a high level original geographic attribution of the inscription a
 
 The geographical attribution is recorded under `<origPlace>`, encoding both ancient and modern place names, where these coincide. The former, when it is known, is supplemented by the addition of a reference to the Pleiades URI for that location, with the ancient name in plain text. A Geonames URI is provided on the modern place name, provided there is an equivalent modern placename. The geographical coordinates for a representative point at the approximate centre of that location (drawn from Pleiades by default) are additionally included to facilitate mapping. An internal authority list of this information is maintained in csv (https://github.com/ISicily/ISicily/blob/master/alists/ISicily_places.csv). <br>
 
-For `<provenance>` we are interested in two core events, namely original/first discovery (and so ideally original findspot), and modern autopsy (ideally by a member of the project team). These are therefore the primary focus of any detailed encoding. Intervening history might be recorded simply in free text within the main provenance element. <br>
-It is also worth recording modern transfers of note, such as movement from one museum to another. 
+For `<provenance>` we are interested in two core events, namely original/first discovery (and so ideally original findspot), and modern autopsy (ideally by a member of the project team). These are therefore the primary focus of any detailed encoding. Intervening history will, where possible, be recorded briefly in free text within the main provenance @type="found" element. <br>
+Where possible, this will include reference to modern transfers of note, such as movement from one museum to another. 
 
-* `<provenance type="found">` with subtypes “discovered” and “first-seen”
+* `<provenance type="found">` with principal subtype “discovered” (and principal alternative of “first-seen”).
     * Date via @when (or a range with @notBefore and @notAfter): date format YYYY-MM-DD (to the level of detail available) 
-    * Place via @placeName, including a Pleiades or geonames reference where available 
-    * Specific location/findspot via a <geo> element containing the decimal degree location
-* `<provenance type="observed">` with subtypes "identified", "photographed" and "autopsied"
+    * Place via @placeName, including a Pleiades or geonames reference where available (rarely included) 
+    * Specific location/findspot via a <geo> element containing the decimal degree location (included whenever possible).
+* `<provenance type="observed">` with subtype "autopsied"
     * @resp 
-    * @when (standard format YYYY-MM-DD) 
+    * @when (standard format YYYY-MM-DD)
+    * may include a free text reference to the place of autopsy.
 <br>
 
-We can add the `@type=”not-observed”` as an alternative here. Proposed subtypes for this would be: “lost”, “destroyed” and “not-found”. <br>
-
-Specifically for texts generally considered to be lost, current practice to this point has been to note this under `<msIdentifier>` in the `<repository>` / `<settlement>` elements. This should be deprecated and the standard should become: <br>
-`<provenance type="not-observed" subtype="lost">Now seems to be lost.</provenance>`
+Specifically for texts believed to be lost:<br>
+`<provenance type="not-observed" subtype="lost">Lost.</provenance>`<br>
+(Previous practice was to record this under the repository information, but this has now been deprecated.)
 
 ![Provenance info](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/provenance_snippet.png)
 <br>
@@ -132,10 +132,31 @@ From the text division: <br>
 
 ## File Status
 
-All records are given a ‘status‘, which at this point indicates whether they are simply the unchecked product of the original conversion (‘unchecked’), a file which has been provisionally checked for conversion errors and other basic mistakes or omissions (‘draft’), or a file which has been subject to more comprehensive editing and is in some sense ready (‘edited’).
+All records are given a ‘status‘:
+* "unchecked": the file has not yet been checked, and is the product of the original automatic generation of the files from an earlier set of metadata, either lacking a text in the text division, or containing an automatically generated text from other sources, which has not been checked
+* "draft": a file which has, as a minimum been provisionally checked for conversion errors and other basic mistakes or omissions, but may well have been more fully edited
+* "edited": a file which has been subject to more comprehensive editing, either on the basis of existing publication or where possible autopsy.
 
 ![File status](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/revisionDesc_snippet.png)
 <br><br>
+
+### Deprecated files
+We attempt to maintain a genuine URI for each inscription; and we hold to the idea that each autonomous text gets its own identifier, even if they are both on the same support. Inevitably, we encounter occasions when a text has been recorded and numbered twice by mistake, whether by others or ourselves; when multiple texts were originally been recorded under a single number and require separating out; when two different fragments recorded separately are subsequently recognised to be parts of a single inscription; and vice versa; etc. Since URIs should be stable for the long-term, some principles need therefore to be observed: 
+
+* for URIs that become obsolete for any of the above reasons (because duplicate, merged with another file, etc.), we keep the (old) file, but it takes on the @status="deprecated"; the `<revisionDesc>` element will additionally have an @change attribute which will cross-reference the relevant `<change>` element via an @xml:id with the value “#deprecation”. For example:<br> 
+`<revisionDesc status="deprecated" change="#deprecation"> `
+
+* the reason for deprecation will be stated in a (usually the final) `<change>` element (e.g. "deprecated because duplicate of ISic123456"), which will carry the attribute xml:id=”deprecation”. This change element will reference any files/ISic numbers which supersede the deprecated file. For example:<br> 
+`<change xml:id="deprecation" when="2021-03-02" who="#JP" target="http://sicily.classics.ox.ac.uk/inscription/ISic000862">Jonathan Prag merged the file with <ref target="http://sicily.classics.ox.ac.uk/inscription/ISic000862">ISic000862</ref>, of which this is one fragment</change> `
+
+* deprecated files will be kept in the dataset, but will normally be filtered out from any web-based display, search, data download, etc. They will however be available as part of the full dataset in the GitHub repository, without distinction.
+
+* if you search for the URI, or seek to display the HTML page of that URI it will therefore be findable and will display, but with a very clear warning under "status" at the top of the page that it is a deprecated file/number. 
+
+* on those occasions when a file is to be split into multiple texts, or combined with one or more other files to create a wholly new edition, new files and URIs will be created, unless there is a clear reason why one of the original/old files had some primary place in the existing record. So, e.g., a record which contained two texts treated as a single text will be deprecated and two new records will be created in its place; on the other hand a record which turns out to have another previously unmentioned text on its reverse will persist, and a new record will be created for the text on the reverse; equally if two essentially equal fragments are combined into one, then one new record will replace the old ones; but if a small fragment is added to a substantial existing text, it would be reasonable to maintain the more substantial one as the record going forward and simply deprecate the smaller fragment's record. 
+
+* we do not plan to maintain an automatic redirect on deprecated records, but there would be a clear statement of the new numbers, etc.  
+
 
 ## Encoding Description
 
