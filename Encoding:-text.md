@@ -28,8 +28,12 @@ To encode physical divisions in an otherwise continuous text, we use `<cb/>` for
 > Example of continuous text over two faces: [ISic000784](http://sicily.classics.ox.ac.uk/inscription/ISic000784) <br>
 > Example of discrete text sections on two faces: [ISic000508](http://sicily.classics.ox.ac.uk/inscription/ISic000508) <br>
 > Example of a complex combination of faces and discrete text sections: [ISic001246](http://sicily.classics.ox.ac.uk/inscription/ISic001246) <br>
+
+<br><br>
+
+## Transliterated editions
  
-In the case of a non-Greek/-Latin text where traditionally a transliteration in Latin script is given, we put the original in `<div type=”edition”>` and the transliteration in a `<div type=”edition” subtype=”transliteration”>` on the same level (not as a textpart child of the main div).
+In the case of a non-Greek/-Latin text where traditionally a transliteration in a more or less standardised Latin script is given (as e.g. with Punic epigraphy), we put the original in `<div type=”edition”>` as normal (always assuming that a suitable unicode font / standard exists for the representation of that script, and that the relevant epigraphic tradition employs this approach), and the transliteration in a `<div type=”edition” subtype=”transliteration”>` on the same parallel /sibling level in the XML (not as a textpart child of the main div). An example from one of the Sikel files is illustrated below:
 
 ![Transliteration division](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/div_transliteration_parts.png)
 ]
