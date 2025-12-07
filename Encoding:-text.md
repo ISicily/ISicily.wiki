@@ -1,5 +1,15 @@
 # Text
 
+## Edition sub-types
+ 
+The transcribed text of any edition is placed within a `<div type="edition">` and, for a typical Greek or Latin text, this will be the only `<div type="edition">`. However, in some epigraphic traditions it is common to present the edition using a transliteration in a more or less standardised Latin script. In some cases, e.g. in Punic epigraphy, this is commonly the only form of a transcription presented (although it was common to use the Hebrew alphabet in older editions, that practice has now been largely abandoned; but Punic scholars generally do not employ the Phoenicio-Punic unicode font either). By contrast, in the case of Sikel and Elymian the situation is less clear-cut, and so it seems desirable to present editions in both the Greek (Sikel/Elymian) and Latin alphabets. Wherever a transliterated transcription is provided, this is presented in a `<div type="edition" subtype="transliteration">`.
+It is to be noted that the `xml:lang` attribute on such an edition division will record the language used for the transliteration (e.g. `xml:lang="xpu-Latn"`, i.e. Punic written in Latin script), NOT the language actually used in the original inscription, which is recorded in the `<textLang>` element in the TEI header.
+This means that in some cases there will be two instances of `<div type="edition">`, one with `subtype="transliteration"` and one without. Consequently, in order to indicate to any processing software (including our own palaeographic annotation platform) which one is to be given priority, we have added the further subtype of "primary" to all files. Because multiple values are not permitted on `subtype` here, editions are therefore either presented as `<div type="edition" subtype="primary">` (where transliteration is not employed or is not primary) or as `<div type="edition" subtype="transliteration-primary">` where transliteration is employed and is also the primary edition (in the case of Punic texts).
+
+
+<br><br>
+
+
 ## Textparts, sections, faces and columns
 
 We use `div` elements with the `@type="textPart"` to encode (a) physically discrete, non-contiguous fragments and (b) semantically distinct sections of a text, whether this is two or more clearly distinct sections of an inscription or the linguistically distinct parts of a bi- or multi-lingual text. We use closed milestone elements to encode physical divisions in an otherwise continuous text (either `<cb/>` for columns, or `<milestone/>` for blocks, faces, etc.). Line numbering restarts from "1" in a new `textPart` but is continuous across milestones. A new `<div type="textPart">` can of course coincide with a milestone such as `<cb/>`, marking the start of a semantically distinct section at the beginning of a new column, or similar, in which case both forms of coding will be used in parallel (and the line-numbering will restart at "1"). Examples are provided below in the fuller presentation. <br>
@@ -28,16 +38,6 @@ To encode physical divisions in an otherwise continuous text, we use `<cb/>` for
 > Example of continuous text over two faces: [ISic000784](http://sicily.classics.ox.ac.uk/inscription/ISic000784) <br>
 > Example of discrete text sections on two faces: [ISic000508](http://sicily.classics.ox.ac.uk/inscription/ISic000508) <br>
 > Example of a complex combination of faces and discrete text sections: [ISic001246](http://sicily.classics.ox.ac.uk/inscription/ISic001246) <br>
-
-<br><br>
-
-## Transliterated editions
- 
-In the case of a non-Greek/-Latin text where traditionally a transliteration in a more or less standardised Latin script is given (as e.g. with Punic epigraphy), we put the original in `<div type=”edition”>` as normal (always assuming that a suitable unicode font / standard exists for the representation of that script, and that the relevant epigraphic tradition employs this approach), and the transliteration in a `<div type=”edition” subtype=”transliteration”>` on the same parallel /sibling level in the XML (not as a textpart child of the main div). An example from one of the Sikel files is illustrated below:
-
-![Transliteration division](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/div_transliteration_parts.png)
-]
-
 
 <br><br>
 
