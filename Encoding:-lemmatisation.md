@@ -1,5 +1,5 @@
 ## Background
-Our approach to the linguistic annotation of the I.Sicily material has inevitably evolved and changed over the course of several years, partly due to changing solutions to specific technical challenges in data integration, and partly due to changes in personnel (key work throughout has been undertaken by Robert Crellin and Victorial Fendel, with additional support from Dmitry Dundua). The lemmatisation incorporated into the I.Sicily epidoc files marks the current stable endpoint of this process (although still itself a work-in-progress and not yet complete). Richer linguistic annotation can be found in the work of Robert Crellin (at[https://github.com/rsdc2](https://github.com/rsdc2)), and especially his treebank annotator tool ([https://github.com/rsdc2/syntax-treebank-annotator](https://github.com/rsdc2/syntax-treebank-annotator)) and Victoria Fendel (who created an I.Sicily sketch engine corpus with 723 early imperial funerary texts ([https://doi.org/10.5334/johd.258](https://doi.org/10.5334/johd.258)). Here we detail the specific steps taken to incorporate lemmatisation on the I.Sicily files.
+Our approach to the linguistic annotation of the I.Sicily material has inevitably evolved and changed over the course of several years, partly due to changing solutions to specific technical challenges in data integration, and partly due to changes in personnel (key work throughout has been undertaken by Robert Crellin and Victorial Fendel, with additional support from Dmitry Dundua). The lemmatisation incorporated into the I.Sicily epidoc files marks the current stable endpoint of this process (although still itself a work-in-progress and not yet complete). Richer linguistic annotation can be found in the work of Robert Crellin (at [https://github.com/rsdc2](https://github.com/rsdc2)), and especially his treebank annotator tool ([https://github.com/rsdc2/syntax-treebank-annotator](https://github.com/rsdc2/syntax-treebank-annotator)) and Victoria Fendel (who created an I.Sicily sketch engine corpus with 723 early imperial funerary texts ([https://doi.org/10.5334/johd.258](https://doi.org/10.5334/johd.258)). Here we detail the specific steps taken to incorporate lemmatisation on the I.Sicily files.
 
 Lemmatisation will, among other things, underpin the text searching facility on the new I.Sicily website, going live in 2026. 
 
@@ -16,14 +16,15 @@ In order to keep the text edition in the EpiDoc files reasonably human-readable,
 ### Some preliminary statistics (as at 13.03.2025)
 Document count:                         4734
   - of which lemmatisable (tokens > 0): 4019
+
 Date range:                             700 BCE--1830 CE
+
 Token count:                            36837
-  - of which names (% tokens):          9850 (26.7%)
+- of which names (% tokens):          9850 (26.7%)
+
 Abbreviations:                          4595
-  - of which suspensions (% abbrs.):    4343 (94.5%)
-    -- of which names (% susp.):        1351 (31.1%)
-    -- of which names (% names):        1351 (13.7%)
-  - name abbreviations (% names):       1418 (14.4%)
-    -- in:                              687 docs (14.5% total docs)
+- of which suspensions (% abbrs.):    4343 (94.5%)
+- of which names (% names):        1351 (13.7%)
+- name abbreviations (% names):       1418 (14.4%);  in 687 docs (14.5% total docs)
 
 Note however that lemmatisation is currently in progress, and has not yet been applied to the full set of c.4,000 nominally lemmatizable files.
