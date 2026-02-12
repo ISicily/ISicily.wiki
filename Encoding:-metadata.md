@@ -85,9 +85,16 @@ Dates are recorded both with a free-text description and numerically. The numeri
 
 ## Provenance
 
-We record both a high level original geographic attribution of the inscription and more detailed information about provenance, including modern autopsy. <br>
+We record both a high level original geographic attribution/origin of the inscription and more detailed information about find-spot and provenance, including modern autopsy. <br>
 
-The geographical attribution is recorded under `<origPlace>`, encoding both ancient and modern place names, where these coincide. The former, when it is known, is supplemented by the addition of a reference to the Pleiades URI for that location, with the ancient name in plain text. A Geonames URI is provided on the modern place name, provided there is an equivalent modern placename. The geographical coordinates for a representative point at the approximate centre of that location (drawn from Pleiades by default) are additionally included to facilitate mapping. An internal authority list of this information is maintained in csv (https://github.com/ISicily/ISicily/blob/master/alists/ISicily_places.csv). <br>
+The geographical attribution - by which we mean the origin of the inscription, which naturally may differ substantially from its later findspot - is recorded under `<origPlace>`, encoding both ancient and modern place names, where these coincide. The former, when it is known, is supplemented by the addition of a reference to the Pleiades URI for that location, with the ancient name in plain text. A Geonames URI is provided on the modern place name, provided there is an equivalent modern placename. The geographical coordinates for a representative point at the approximate centre of that location (drawn from Pleiades by default) are additionally included to facilitate mapping. An internal authority list of this information is maintained in csv (https://github.com/ISicily/ISicily/blob/master/alists/ISicily_places.csv).<br>
+
+We add `<region>` to origin, prior to `<origPlace>` in the EpiDoc, in order to enable us to filter at a high level those inscriptions from Sicily, versus those inscriptions, which for various reasons are included in the dataset, but which do not in fact originate from Sicily. Regions currently listed in the corpus are:
+* Sicilia
+* Melita (including Gaulus)
+* Italia (meaning the peninsula/mainland, excluding Sicily and Sardinia)
+* Grecia
+<br>
 
 For `<provenance>` we are interested in two core events, namely original/first discovery (and so ideally original findspot), and modern autopsy (ideally by a member of the project team). These are therefore the primary focus of any detailed encoding. Intervening history will, where possible, be recorded briefly in free text within the main provenance @type="found" element. <br>
 Where possible, this will include reference to modern transfers of note, such as movement from one museum to another. 
