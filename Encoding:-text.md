@@ -101,28 +101,28 @@ Verse inscriptions are encoded according to the EpiDoc guidelines. We do supply 
 
 ## Words and other tokens
 
-We follow the principles practiced by many EpiDoc projects and layed out here as applied on the [IOSPE](https://iospe.kcl.ac.uk/index.html) project: http://insaphdocumentation.pbworks.com/w/page/11112884/WordTagging. In summary we tag each:<br>
+We follow a practice which may diverge slightly from those practiced by other EpiDoc projects (for which, compare, e.g. the [IOSPE](https://iospe.kcl.ac.uk/index.html) project: http://insaphdocumentation.pbworks.com/w/page/11112884/WordTagging. In summary we tag each:<br>
 
-* lexical word in `<w>`
-* name in `name`; more on names and persons below 
-* mentioned place in `<placeName>`
-* number in `<num value="...">` with the value in Arabic numerals where known
+* lexical word in `<w>`, including names and numbers
+* name in `<name>` (with `<w>` inside); more on names and persons below 
+* mentioned place in `<placeName>` (with `<w>` within)
+* number in `<num value="...">` with the value in Arabic numerals where known, and with `<w>` within.
 * uninterpretable letters in `<orig>`
 
 If a word is only partially preserved, we use the attribute `@part`, indicating which part of it is still present; possible values are: I (initial), M (middle), F (final), Y (fragmented, unknown part). <br>
 
-Months we tag as lexical word but also flag them with `<rs>` like so: `<rs type="month"><w>Δεκεμβρίῳ</w></rs>`. <br><br>
+Months we tag as lexical word (`<w>`) but in due course intend to annotate them specifically with `<rs>` like so: `<rs type="month"><w>Δεκεμβρίῳ</w></rs>`. <br><br>
  
 
 ## Named entities
 
 Names and persons are encoded according to the EpiDoc guidelines, with a few project-specific adjustments.<br>
 
-Partially preserved names: inside the `<name>` tag we put a `<seg>` with the `@part`, indicating which part of the name is preserved; possible values are: I (initial), M (middle), F (final), Y (fragmented, unknown part). <br>
+Partially preserved names: inside the `<name>` tag we put a `<w>` with the `@part`, indicating which part of the name is preserved; possible values are: I (initial), M (middle), F (final), Y (fragmented, unknown part). <br>
 
-`<name><seg part="F">ius</seg></name>` <br><br>
+`<name><w part="F">ius</w></name>` <br><br>
 
-Different kinds of names are specified with `@type` on `<name>`. Preliminary list:
+Different kinds of names are specified with `@type` on `<name>`. Our preliminary type list:
 * praenomen
 * nomen (instead of gentilicium)
 * cognomen
@@ -140,12 +140,12 @@ Different kinds of names are specified with `@type` on `<name>`. Preliminary lis
 * epithet (for divinities)
 <br>
 
-Ethnics – tag with `<placeName type=”ethnic”>` BUT within the main `<persName>` tag for the individual: <br>
+Ethnics – tag with `<placeName type="ethnic">` BUT within the main `<persName>` tag for the individual: <br>
 
 ![persName + ethnic](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/persName_ethnic.png)<br>
 _(Example taken from [IGCyr/GVCyr](https://igcyr.unibo.it/).)_ <br><br>
 
-Tribes and other civic/military organisations go in `<orgName>`; some of these can include ethnics pointing to a place: <br>
+Tribes and other civic/military organisations, including demotics go in `<orgName>`; some of these can include ethnics pointing to a place: <br>
 
 ![orgName with region](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/orgName_placeName.png)<br>
 _(Example inspired by [RIB](https://romaninscriptionsofbritain.org/).)_ <br><br>
@@ -155,39 +155,29 @@ _(Example inspired by [RIB](https://romaninscriptionsofbritain.org/).)_ <br><br>
 ![orgName with phratra](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/orgName_civic.png)<br>
 <br>
 
-Tag words inside the phrase with <w>, e.g. ‘ὑιός’: <br>
+Tag words inside the phrase with `<w>`, e.g. ‘ὑιός’: <br>
 
 ![orgName with word](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/orgName_word.png)<br><br>
 
-When a parent (or other) is mentioned in the name-phrase, tag them in their own `<persName>`: <br>
+When a parent (or other) is mentioned in the name-phrase, these are annotated with their own `<persName>`: <br>
 
 ![persName inside a persName](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/persName_persName.png)<br>
 _(Example taken from [IGCyr/GVCyr](https://igcyr.unibo.it/).)_ <br><br>
 
 
-There will be two separate authority files, one for [names](https://github.com/ISicily/ISicily/blob/master/alists/names-list.xml) and one for [persons](https://github.com/ISicily/ISicily/blob/master/alists/persons-list.xml), where we can provide additional information. These are automatically generated and at this point should **not** be populated manually. The only piece of information we add manually to the persons authority file is the list of someone's occupations, see below under _Offices and professions_. We point to those files from the `<name>` or `<persName>` in the text. <br>
+Eventually, we hope to have two separate authority files, one for [names](https://github.com/ISicily/ISicily/blob/master/alists/names-list.xml) and one for [persons](https://github.com/ISicily/ISicily/blob/master/alists/persons-list.xml), where we can provide additional information. These will be automatically generated. <br>
 
-For each person in the persons list we add as many `<idno>` as needed, e.g.:<br>
-
-![person with idnos](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/person_idnos.png) <br><br>
-
-Relationships to other attested people are described in the authority list, in `listBibl/relation` within each `<person>`. We are working with the LAWD ontology, more details to come. <br>
-
-![relation in person record](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/relation_person.png) <br><br>
-
-Categories of persons we keep in the persons list, within separate `<personList>`s with different `@type` values. <br/>
-
-In the XML files we use `@type` for attested and divine individuals, and propose to use `@role` for magistrates, priests, various professions when they are known and are implied or attested in the current text, unless the office is part of the person’s name/title. </br>
+In the XML files we use `@type` to distinguish "attested" (i.e. historical) and "divine" (or mythical) individuals.</br>
 For members of the imperial family we add `@subtype="imperial"` to `<persName>`. <br>
 
 For deified emperors, we only tag as `@type="divine"` if the dedication is made posthumously. If the ‘divus’ is part of a longer naming phrase, e.g. someone being the son/grandson of another emperor (e.g. [ISic000011](http://sicily.classics.ox.ac.uk/inscription/ISic000011)), then we treat that as an attested person only. <br/>
 
-Dis Manibus, θεοῖς πᾶσι etc. are treated both as words and as named entities: `<persName type="divine"><w>Dis</w> <w>Manibus</w></persName>`. We use one main category 'manes' with subcategories for all attested variations of Dis Manibus; all other collectives, e.g. penates, lares, θεοῖς καταχθονίοις etc., are given their own identifiers. <br/>
+Dis Manibus, θεοῖς πᾶσι etc. are currently only treated as words.<br/>
 
 #### Offices and professions
 
 In the XML files:
-Whether an office is named as part of a naming phrase, or independent of a name use `<roleName>` with `<w>`. <br/>
+Whether an office is named as part of a naming phrase, or independent of a name, we use `<roleName>` in addition to `<w>`. <br/>
 
 ![roleName element](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/roleName_element_w.png)<br>
 
@@ -201,26 +191,6 @@ Provisionally, `<roleName>` will take one of the following `@type` values:
 * military
 * military.religious<br/>
 
-This will be followed by a `@subtype` which will be a transliteration in Latin letters of the office, priesthood, etc. A control list of these subtypes will be maintained in a CSV file.<br/>
-
-Where an office is not part of the naming phrase, the attribute `@role` can be added to `<persName>`.<br/>
-
-![role attribute on persName](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/role_attribute.png)<br>
-
-The value of `@role` takes a transliterated (when necessary) form of the Greek/Latin word, e.g. `<persName type="attested" role="consul">`. Inferred profession (i.e. when not explicit elsewhere in the inscription, informed by external evidence, etc.) is encoded in `<occupation>` in the a-list, not in `@role` within `<persName>`. <br> 
+This will be followed by a `@subtype` which will be a transliteration in Latin letters of the office, priesthood, etc. A control list of these subtypes is maintained in a CSV file, to be added to the GitHub repository shortly.<br/>
 
 In the case of Caesar and its changing role in imperial names, we tag it as `<name>` always BUT if it appears in front of the person’s name right after Imperator, then we additionally tag it as `<roleName>`, e.g. `<roleName><name>Caesar</name></roleName>`. See e.g. [ISic000011](http://sicily.classics.ox.ac.uk/inscription/ISic000011). Augustus will always be tagged as a `<name>`, whether as cognomen or supernomen.<br/>
-
-
-In the persons list we can also list various professions/offices pertaining to one person in the `<occupation>` element. These can be taken from multiple inscriptions mentioning that individual or supplemented from secondary evidence and further research. <br>
-
-There we can also record the person's socio-economic status, in the `<socecStatus>` element, current suggested values:
-* imperial (for members of the imperial family)
-* slave
-* freedperson
-* senator
-* eques
-* citizen <br>
-
-For offices which have a term of service and can be used for dating, see also the timespans and periods discussion (to be added in the future). <br><br>
-
