@@ -1,5 +1,11 @@
 # Text
 
+## Source text
+
+Texts are derived either from a published edition or from autopsy. In the former case, a published text may be controlled against other published texts, or photographs, or autopsy. The source of the text presented is documented in plain text within the apparatus, but it is also encoded in a machine-useable way in the text `<div>` in the EpiDoc as in the following example:
+`<div type="edition" subtype="primary" xml:space="preserve" xml:lang="la" resp="#JP" source="#JP">`
+Here the `resp` attribute records the individual who undertook the EpiDoc encoding of the edition, while the `source` attribute documents the individual, or publication, or act of autopsy which provides the source of the edition that has been encoded (values can be a reference to a person documented in the file, as here; to a publication via a Zotero URL; or a cross-reference to the documentation of the act of autopsy elsewhere in the file).
+
 ## Edition sub-types
  
 The transcribed text of any edition is placed within a `<div type="edition">` and, for a typical Greek or Latin text, this will be the only `<div type="edition">`. However, in some epigraphic traditions it is common to present the edition using a transliteration in a more or less standardised Latin script. In some cases, e.g. in Punic epigraphy, this is commonly the only form of a transcription presented (although it was common to use the Hebrew alphabet in older editions, that practice has now been largely abandoned; but Punic scholars generally do not employ the Phoenicio-Punic unicode font either). By contrast, in the case of Sikel and Elymian the situation is less clear-cut, and so it seems desirable to present editions in both the Greek (Sikel/Elymian) and Latin alphabets. Wherever a transliterated transcription is provided, this is presented in a `<div type="edition" subtype="transliteration">`.
