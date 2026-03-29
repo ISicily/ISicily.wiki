@@ -78,35 +78,33 @@ Cf. https://github.com/ISicily/ISicily/wiki/Encoding:-text#glyphs-and-symbols fo
 <br><br>
 
 ## Dates
-_**NB! Further details to follow.**_ <br>
 
-Dates are recorded both with a free-text description and numerically. The numeric encoding is always expressed as a range between two dates (in the TEI using `<origDate notBefore-custom=”0000″ notAfter-custom=”0000″>`). Although not originally included, newly edited (or re-edited) files will normally incorporate an indication of the basis for the dating decision. This is encoded on the `<origDate>` element, using the attribute `@evidence`.
+Dates are recorded both with a free-text description and numerically. The numeric encoding is always expressed as a range between two dates, and is encoded in the TEI using `<origDate datingMethod="#julian" notBefore-custom=”0000″ notAfter-custom=”0000″>` (the explicit reference to the Julian calendar is required since dates have not been converted into the modern Georgian calendar). Although not originally included, newly edited (or re-edited) files will normally incorporate an indication of the basis for the dating decision, currently following the set of criteria available in the [EpiDoc Schema](https://epidoc.stoa.org/gl/latest/supp-historigdate.html). This is encoded on the `<origDate>` element, using the attribute `@evidence`. We do not include explicit indications of precision or certainty, since such (lack of) precision or certainty is implicit in the application of a date range, such as 101-300 CE, and we do not see that we could meaningfully apply a formal assessment of the level of precision or certainty involved. Where date ranges cover half or whole centuries (or more), we give them in the form such as 500-401 BCE, 400-351 BCE, 1-50 CE, or 101-300 CE, in order to maintain equal ranges and recognising that the year 0 does not exist.
 <br><br>
 
 ## Provenance
 
 We record both a high level original geographic attribution/origin of the inscription and more detailed information about find-spot and provenance, including modern autopsy. <br>
 
-The geographical attribution - by which we mean the origin of the inscription, which naturally may differ substantially from its later findspot - is recorded under `<origPlace>`, encoding both ancient and modern place names, where these coincide. The former, when it is known, is supplemented by the addition of a reference to the Pleiades URI for that location, with the ancient name in plain text. A Geonames URI is provided on the modern place name, provided there is an equivalent modern placename. The geographical coordinates for a representative point at the approximate centre of that location (drawn from Pleiades by default) are additionally included to facilitate mapping. An internal authority list of this information is maintained in csv (https://github.com/ISicily/ISicily/blob/master/alists/ISicily_places.csv).<br>
+The geographical attribution - by which we mean the origin of the inscription, which naturally may differ substantially from its later findspot - is recorded under `<origPlace>`, encoding both ancient and modern place names, where these coincide and are both known. The former, when it is known, is supplemented by the addition of a reference to the Pleiades URI for that location, with (a version of) the ancient name in plain text. A Geonames URI is provided on the modern place name, provided there is an equivalent modern placename. The geographical coordinates for a representative point at the approximate centre of that location (drawn from Pleiades by default) are additionally included to facilitate mapping. An internal authority list of this information is maintained in csv in the GitHub ISicily repository in the 'alists' folder. (https://github.com/ISicily/ISicily/blob/master/alists/ISicily_places.csv).<br>
 
-We add `<region>` to origin, prior to `<origPlace>` in the EpiDoc, in order to enable us to filter at a high level those inscriptions from Sicily, versus those inscriptions, which for various reasons are included in the dataset, but which do not in fact originate from Sicily. Regions currently listed in the corpus are:
+We add `<region>` to origin, prior to `<origPlace>` in the EpiDoc, in order to enable us to filter at a high level those inscriptions originally from Sicily, versus those inscriptions, which for various reasons are included in the dataset, but which do not in fact originate from Sicily (e.g. because previously wrongly attributed to Sicily, or because long held in a Sicilian museum). Ancient regions (rather than countries) currently listed in the corpus are:
 * Sicilia
 * Melita (including Gaulus)
 * Italia (meaning the peninsula/mainland, excluding Sicily and Sardinia)
 * Grecia
 <br>
 
-For `<provenance>` we are interested in two core events, namely original/first discovery (and so ideally original findspot), and modern autopsy (ideally by a member of the project team). These are therefore the primary focus of any detailed encoding. Intervening history will, where possible, be recorded briefly in free text within the main provenance @type="found" element. <br>
-Where possible, this will include reference to modern transfers of note, such as movement from one museum to another. 
+For `<provenance>` we are interested in two core events, namely original/first discovery (and so ideally original findspot, but often only the first recorded documentation of the inscription), and modern autopsy (ideally by a member of the project team). These are therefore the primary focus of any detailed encoding. Intervening history will, where possible, be recorded briefly in free text within the main `provenance type="found"` element. Where possible, this will include reference to modern transfers of note, such as movement from one museum to another.<br>
 
 * `<provenance type="found">` with principal subtype “discovered” (and principal alternative of “first-seen”).
-    * Date via @when (or a range with @notBefore and @notAfter): date format YYYY-MM-DD (to the level of detail available) 
-    * Place via @placeName, including a Pleiades or geonames reference where available (rarely included) 
-    * Specific location/findspot via a <geo> element containing the decimal degree location (included whenever possible).
+    * Date via `@when` (or a range with `@notBefore` and `@notAfter`): date format YYYY-MM-DD (to the level of detail available) 
+    * Place via `@placeName`, including a Pleiades or geonames reference where available (rarely included) 
+    * Specific location/findspot via a `<geo>` element containing the decimal degree location (included whenever possible). This `<geo>` element may be supplemented with `cert="high/medium/low"`. In the absence of a `cert` attribute, the `geo` is assumed to be precise (to within the general accuracy of google maps / open street maps); "high" signifies considered accurate to within c.100 m; "medium" signifies considered accurate to within c.1,000 m; "low" signifies considered accurate to within c.10,000 m. 
 * `<provenance type="observed">` with subtype "autopsied"
-    * @resp 
-    * @when (standard format YYYY-MM-DD)
-    * may include a free text reference to the place of autopsy.
+    * `@resp` (documenting the individual who undertook the autopsy)
+    * `@when` (standard format YYYY-MM-DD)
+    * free text description of who, when and where.
 <br>
 
 Specifically for texts believed to be lost:<br>
@@ -140,9 +138,9 @@ From the text division: <br>
 ## File Status
 
 All records are given a ‘status‘:
-* "unchecked": the file has not yet been checked, and is the product of the original automatic generation of the files from an earlier set of metadata, either lacking a text in the text division, or containing an automatically generated text from other sources, which has not been checked
-* "draft": a file which has, as a minimum been provisionally checked for conversion errors and other basic mistakes or omissions, but may well have been more fully edited
-* "edited": a file which has been subject to more comprehensive editing, either on the basis of existing publication or where possible autopsy.
+* "unchecked": the file has not yet been checked, and is the product of the original automatic generation of the files from an earlier set of metadata, either lacking a text in the text division, or containing an automatically generated text from other sources, which has not been checked.
+* "draft": a file which has, as a minimum been provisionally checked for conversion errors and other basic mistakes or omissions and has a text based upon a reliable published edition, but in many cases has been much more fully edited.
+* "edited": a file which has been subject to more comprehensive editing, either on the basis of existing publication or where possible autopsy and is considered essentially 'complete'.
 
 ![File status](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/revisionDesc_snippet.png)
 <br><br>
@@ -178,4 +176,6 @@ We aim to provide translations in English and Italian, each in its own `div` wit
 <br><br>
 
 # Commentary
+
+Commentary is generally minimal, since this is a more 'individual' element, and also more likely to change / alter over time. Individual files may contain more extensive commentary, but most files will have little detialed commentary, since the primary purpose of the I.Sicily corpus is to provide an up-to-date reliable text and full documentation of the inscription and inscribed object so as to facilitate further study.
 <br><br>
