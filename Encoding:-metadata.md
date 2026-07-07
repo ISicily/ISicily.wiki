@@ -119,6 +119,12 @@ If the inscription's current location happens to be its findspot, we add `@xml:i
 ![findspot](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/findspot_linking.png)
 <br><br>
 
+## Current Location
+
+We encode an inscription's current location, if known or documented, in the `<msIdentifier>` section of the TEI. Information will normally include Country, Region (if relevant), Settlement, and Repository, together with any known inventory number or equivalent identifier. Repository is understood broadly as holding institution or location, and these have been classified using the attribute `role` as one of "museum", "site", "store", "other", or "private". Museum is understood broadly, including e.g. a Bibliotheca comunale; site is intended for those cases where the inscription is still on an archaeological site or part of an archaeological monument, whether formally in situ or merely exposed; store is for archaeological deposits that are not part of a museum, such as those of individual Soprintendenze di archeologia; other captures diverse modern locations that do not fall under the previous categories, such as a church; private is where the inscribed object is believed to be in private ownership. When the current location is unknown, no repository is reported, and the last known settlement where it was attested is recorded. If the inscription is formally considered lost, this is recorded instead under [Provenance](#provenance).<br/>
+
+Information about previous repositories, including previous inventory numbers is encoded under `<altIdentifier>` after the same fashion, but is not currently exposed on the web-pages.
+
 ## msParts
 
 If parts of the text/monument have separate description (e.g. dimensions of multiple fragments) or tradition (e.g excavation, publication) we break the relevant information into `<msPart>` elements. However, we keep the information pertaining to the whole object in the main support description and history. <br>
@@ -139,7 +145,8 @@ From the text division: <br>
 
 All records are given a ‘status‘:
 * "unchecked": the file has not yet been checked, and is the product of the original automatic generation of the files from an earlier set of metadata, either lacking a text in the text division, or containing an automatically generated text from other sources, which has not been checked.
-* "draft": a file which has, as a minimum been provisionally checked for conversion errors and other basic mistakes or omissions and has a text based upon a reliable published edition, but in many cases has been much more fully edited.
+* "stub": a file that has been created at a minimum valid level of data to identify and establish the unique record, pending further editing.
+* "draft": a file which has, as a minimum been provisionally checked for conversion errors and other basic mistakes or omissions if previously "unchecked", and has a text based upon a reliable published edition or a provisional autopsy-based text, but in many cases has been much more fully edited.
 * "edited": a file which has been subject to more comprehensive editing, either on the basis of existing publication or where possible autopsy and is considered essentially 'complete'.
 
 ![File status](https://github.com/ISicily/ISicily/blob/master/documentation/screenshots/revisionDesc_snippet.png)
