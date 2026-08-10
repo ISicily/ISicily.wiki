@@ -4,11 +4,11 @@ We attempt to maintain a unique number for each inscription; and we hold to the 
 
 ## Some basic principles: 
 
-1. for URIs that become obsolete for any of the above reasons (because duplicate, merged with another file, etc.), we keep the (old) file, but it takes on the **@status="deprecated"**; the `<revisionDesc>` element will additionally have an **@change** attribute which will cross-reference the relevant `<change>` element via an xml:id of **“#deprecation”**. E.g.: 
+1. for URIs that become obsolete for any of the above reasons (because duplicate, merged with another file, etc.), we keep the (old) file, but it takes on the **@status="deprecated"**; the `<revisionDesc>` element will additionally have a **@change** attribute which will cross-reference the relevant `<change>` element via an xml:id of **“#deprecation”**. E.g.: 
 `<revisionDesc status="deprecated" change="#deprecation"> `
 
 2. the reason for deprecation will be stated in a (usually the final) `<change>` element (e.g. 'deprecated because duplicate of ISic1234'), which will carry an **xml:id=”deprecation”**. This change element will reference any files/ISic numbers which supersede the deprecated file. E.g.: 
-`<change xml:id="deprecation" when="2021-03-02" who="#JP" target="http://sicily.classics.ox.ac.uk/inscription/ISic000862">Jonathan Prag merged the file with <ref target="http://sicily.classics.ox.ac.uk/inscription/ISic000862">ISic000862</ref>, of which this is one fragment</change>` 
+`<change xml:id="deprecation" when="2021-03-02" who="#JP">Jonathan Prag merged the file with <ref target="http://sicily.classics.ox.ac.uk/inscription/ISic000862">ISic000862</ref>, of which this is one fragment</change>` 
 
 3. deprecated files will be kept in the dataset, but will by default be filtered out from any display, search, data download, etc. (the option to include them or search them will exist); 
 
